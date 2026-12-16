@@ -1,0 +1,11 @@
+{
+  "tables": 400,
+  "v8_mean": 12.7,
+  "v5_mean": 12.3,
+  "difference": 0.4,
+  "approx_95pct_interval": [
+    -0.988410627363331,
+    1.788410627363331
+  ],
+  "source_sha256": "3a28fa3c10c676bc4afe85f864f905e393f0c809cbd538d80692c96e6ee8317e"
+}

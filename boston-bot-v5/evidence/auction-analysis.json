@@ -1,0 +1,390 @@
+{
+  "v2": {
+    "counts": {
+      "auctions": 12959,
+      "paid_above_guarantee_cap": 259,
+      "uncontested_auctions": 190,
+      "uncontested_paid": 8202
+    },
+    "mean_first_auction_payment": 57.850731707317074,
+    "median_first_auction_payment": 51,
+    "median_exhaustion_hand_when_exhausted": null,
+    "paid_above_guarantee_cap_total": 12702
+  },
+  "v3": {
+    "counts": {
+      "auctions": 11814,
+      "auctions_already_empty": 1256,
+      "tables_exhausted": 467,
+      "paid_above_guarantee_cap": 102,
+      "uncontested_auctions": 126,
+      "uncontested_paid": 6847
+    },
+    "mean_first_auction_payment": 224.26183574879227,
+    "median_first_auction_payment": 214,
+    "median_exhaustion_hand_when_exhausted": 95,
+    "paid_above_guarantee_cap_total": 9745
+  },
+  "examples_v3": [
+    {
+      "iteration": 15,
+      "table": 19,
+      "hand": 50,
+      "hero_cards": [
+        "8c",
+        "7c"
+      ],
+      "hero_paid": 86,
+      "rivals_total_balance": 0,
+      "guarantee_cap": 3,
+      "auction_cards": [
+        "Kd",
+        "Kh",
+        "8s",
+        "Jc",
+        "4s"
+      ],
+      "board": [
+        "Kd",
+        "8s",
+        "4s"
+      ]
+    },
+    {
+      "iteration": 15,
+      "table": 19,
+      "hand": 127,
+      "hero_cards": [
+        "Ts",
+        "Js"
+      ],
+      "hero_paid": 4,
+      "rivals_total_balance": 0,
+      "guarantee_cap": 3,
+      "auction_cards": [
+        "5d",
+        "Jd",
+        "3c",
+        "Kh",
+        "9c"
+      ],
+      "board": [
+        "Jd",
+        "3c",
+        "9c"
+      ]
+    },
+    {
+      "iteration": 20,
+      "table": 10,
+      "hand": 156,
+      "hero_cards": [
+        "8s",
+        "Qs"
+      ],
+      "hero_paid": 4,
+      "rivals_total_balance": 0,
+      "guarantee_cap": 3,
+      "auction_cards": [
+        "6h",
+        "Kc",
+        "9s",
+        "3h",
+        "9c"
+      ],
+      "board": [
+        "6h",
+        "9s",
+        "9c"
+      ]
+    },
+    {
+      "iteration": 21,
+      "table": 0,
+      "hand": 146,
+      "hero_cards": [
+        "Ah",
+        "7s"
+      ],
+      "hero_paid": 28,
+      "rivals_total_balance": 2,
+      "guarantee_cap": 9,
+      "auction_cards": [
+        "3h",
+        "6s",
+        "7d",
+        "3d",
+        "7c"
+      ],
+      "board": [
+        "3h",
+        "7d",
+        "7c"
+      ]
+    },
+    {
+      "iteration": 48,
+      "table": 9,
+      "hand": 112,
+      "hero_cards": [
+        "Ks",
+        "Kc"
+      ],
+      "hero_paid": 310,
+      "rivals_total_balance": 0,
+      "guarantee_cap": 3,
+      "auction_cards": [
+        "Qc",
+        "3h",
+        "3c",
+        "Ac",
+        "2h"
+      ],
+      "board": [
+        "Qc",
+        "3h",
+        "3c"
+      ]
+    },
+    {
+      "iteration": 61,
+      "table": 23,
+      "hand": 109,
+      "hero_cards": [
+        "Qc",
+        "Ks"
+      ],
+      "hero_paid": 82,
+      "rivals_total_balance": 1,
+      "guarantee_cap": 6,
+      "auction_cards": [
+        "7h",
+        "8h",
+        "3c",
+        "6d",
+        "2h"
+      ],
+      "board": [
+        "7h",
+        "3c",
+        "6d"
+      ]
+    },
+    {
+      "iteration": 62,
+      "table": 8,
+      "hand": 109,
+      "hero_cards": [
+        "Js",
+        "Jh"
+      ],
+      "hero_paid": 76,
+      "rivals_total_balance": 1,
+      "guarantee_cap": 6,
+      "auction_cards": [
+        "Th",
+        "Kd",
+        "Ah",
+        "Ks",
+        "9d"
+      ],
+      "board": [
+        "Th",
+        "Ah",
+        "9d"
+      ]
+    },
+    {
+      "iteration": 67,
+      "table": 16,
+      "hand": 114,
+      "hero_cards": [
+        "8h",
+        "8s"
+      ],
+      "hero_paid": 59,
+      "rivals_total_balance": 1,
+      "guarantee_cap": 6,
+      "auction_cards": [
+        "6h",
+        "6s",
+        "4h",
+        "9s",
+        "Qd"
+      ],
+      "board": [
+        "6h",
+        "6s",
+        "4h"
+      ]
+    },
+    {
+      "iteration": 70,
+      "table": 15,
+      "hand": 131,
+      "hero_cards": [
+        "Qc",
+        "As"
+      ],
+      "hero_paid": 20,
+      "rivals_total_balance": 0,
+      "guarantee_cap": 3,
+      "auction_cards": [
+        "Kh",
+        "7c",
+        "7d",
+        "Ac",
+        "6c"
+      ],
+      "board": [
+        "7c",
+        "Ac",
+        "6c"
+      ]
+    },
+    {
+      "iteration": 83,
+      "table": 21,
+      "hand": 10,
+      "hero_cards": [
+        "Qh",
+        "Ad"
+      ],
+      "hero_paid": 181,
+      "rivals_total_balance": 6,
+      "guarantee_cap": 21,
+      "auction_cards": [
+        "8c",
+        "7s",
+        "Ts",
+        "Jh",
+        "Kh"
+      ],
+      "board": [
+        "Ts",
+        "Jh",
+        "Kh"
+      ]
+    },
+    {
+      "iteration": 94,
+      "table": 13,
+      "hand": 112,
+      "hero_cards": [
+        "Ks",
+        "7d"
+      ],
+      "hero_paid": 11,
+      "rivals_total_balance": 2,
+      "guarantee_cap": 9,
+      "auction_cards": [
+        "6h",
+        "9s",
+        "Jh",
+        "Qh",
+        "2c"
+      ],
+      "board": [
+        "9s",
+        "Jh",
+        "Qh"
+      ]
+    },
+    {
+      "iteration": 114,
+      "table": 2,
+      "hand": 132,
+      "hero_cards": [
+        "6h",
+        "7s"
+      ],
+      "hero_paid": 33,
+      "rivals_total_balance": 2,
+      "guarantee_cap": 9,
+      "auction_cards": [
+        "Kh",
+        "Jh",
+        "7d",
+        "Ac",
+        "9s"
+      ],
+      "board": [
+        "Kh",
+        "7d",
+        "9s"
+      ]
+    },
+    {
+      "iteration": 147,
+      "table": 11,
+      "hand": 43,
+      "hero_cards": [
+        "Ac",
+        "Qd"
+      ],
+      "hero_paid": 211,
+      "rivals_total_balance": 2,
+      "guarantee_cap": 9,
+      "auction_cards": [
+        "9d",
+        "7c",
+        "Jc",
+        "4h",
+        "2s"
+      ],
+      "board": [
+        "9d",
+        "Jc",
+        "2s"
+      ]
+    },
+    {
+      "iteration": 147,
+      "table": 11,
+      "hand": 45,
+      "hero_cards": [
+        "Ah",
+        "7s"
+      ],
+      "hero_paid": 80,
+      "rivals_total_balance": 2,
+      "guarantee_cap": 9,
+      "auction_cards": [
+        "4h",
+        "5s",
+        "2h",
+        "Ks",
+        "9d"
+      ],
+      "board": [
+        "4h",
+        "2h",
+        "9d"
+      ]
+    },
+    {
+      "iteration": 147,
+      "table": 11,
+      "hand": 87,
+      "hero_cards": [
+        "Ks",
+        "6c"
+      ],
+      "hero_paid": 65,
+      "rivals_total_balance": 2,
+      "guarantee_cap": 9,
+      "auction_cards": [
+        "9c",
+        "2d",
+        "7c",
+        "4h",
+        "9h"
+      ],
+      "board": [
+        "9c",
+        "4h",
+        "9h"
+      ]
+    }
+  ]
+}

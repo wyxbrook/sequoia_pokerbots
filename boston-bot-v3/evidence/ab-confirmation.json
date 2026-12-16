@@ -1,0 +1,118 @@
+{
+  "seed": "v3-confirmation-01",
+  "tables": 120,
+  "bots": {
+    "boston-bot-v3#0": {
+      "average_points": 10.0,
+      "places": {
+        "1": 6,
+        "2": 20,
+        "3": 15,
+        "4": 18,
+        "5": 18,
+        "6": 11,
+        "7": 17,
+        "8": 15
+      },
+      "failed_decisions": 0
+    },
+    "boston-bot-v2#1": {
+      "average_points": 14.5,
+      "places": {
+        "1": 21,
+        "2": 15,
+        "3": 12,
+        "4": 16,
+        "5": 14,
+        "6": 10,
+        "7": 11,
+        "8": 21
+      },
+      "failed_decisions": 0
+    },
+    "boston-bot-v3#2": {
+      "average_points": 8.833,
+      "places": {
+        "1": 11,
+        "2": 9,
+        "3": 12,
+        "4": 13,
+        "5": 14,
+        "6": 25,
+        "7": 23,
+        "8": 13
+      },
+      "failed_decisions": 0
+    },
+    "boston-bot-v2#3": {
+      "average_points": 15.333,
+      "places": {
+        "1": 21,
+        "2": 15,
+        "3": 17,
+        "4": 15,
+        "5": 10,
+        "6": 9,
+        "7": 12,
+        "8": 21
+      },
+      "failed_decisions": 0
+    },
+    "boston-bot-v3#4": {
+      "average_points": 9.833,
+      "places": {
+        "1": 9,
+        "2": 13,
+        "3": 17,
+        "4": 18,
+        "5": 14,
+        "6": 16,
+        "7": 22,
+        "8": 11
+      },
+      "failed_decisions": 0
+    },
+    "boston-bot-v2#5": {
+      "average_points": 17.333,
+      "places": {
+        "1": 25,
+        "2": 21,
+        "3": 10,
+        "4": 10,
+        "5": 11,
+        "6": 13,
+        "7": 17,
+        "8": 13
+      },
+      "failed_decisions": 0
+    },
+    "boston-bot-v3#6": {
+      "average_points": 11.917,
+      "places": {
+        "1": 10,
+        "2": 17,
+        "3": 21,
+        "4": 17,
+        "5": 15,
+        "6": 21,
+        "7": 6,
+        "8": 13
+      },
+      "failed_decisions": 0
+    },
+    "boston-bot-v2#7": {
+      "average_points": 12.25,
+      "places": {
+        "1": 17,
+        "2": 10,
+        "3": 16,
+        "4": 13,
+        "5": 24,
+        "6": 15,
+        "7": 12,
+        "8": 13
+      },
+      "failed_decisions": 0
+    }
+  }
+}

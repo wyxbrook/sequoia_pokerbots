@@ -1,0 +1,55 @@
+{
+  "tables": 5005,
+  "counts": {
+    "automatic": 0,
+    "filler_tables": 0,
+    "hands": 537060,
+    "unraised": 284752,
+    "unraised:fold": 200843,
+    "vpip": 114852,
+    "preflop_hands": 491607,
+    "facing_raise": 249824,
+    "facing_raise:call": 30177,
+    "auctions": 57224,
+    "zero_paid": 5614,
+    "postflop_hands": 45453,
+    "facing_raise:fold": 213304,
+    "facing_raise:raise": 6343,
+    "unraised:raise": 80342,
+    "unraised:check": 3113,
+    "unraised:call": 454
+  },
+  "average_recorded_points": 15.112887112887114,
+  "points_se": 0.25173067960319107,
+  "busts": {
+    "postflop": 1224,
+    "preflop": 3160
+  },
+  "mean_flop_chips_at_bust": 331.26277372262774,
+  "median_flop_chips_at_bust": 271.5,
+  "hero_mean_auction_payment": 60.76875087375926,
+  "opponent_mean_auction_payment": 35.18047080664059,
+  "actions": {
+    "preflop:fold": 414147,
+    "preflop:call": 30631,
+    "preflop:bid": 57224,
+    "flop:raise": 19882,
+    "preflop:raise": 86685,
+    "flop:call": 8560,
+    "preflop:check": 3113,
+    "flop:check": 18892,
+    "turn:check": 12154,
+    "river:check": 8210,
+    "turn:raise": 10168,
+    "turn:fold": 3233,
+    "flop:fold": 7706,
+    "river:raise": 6328,
+    "turn:call": 4539,
+    "river:fold": 2701,
+    "river:call": 1635
+  },
+  "sums": {
+    "preflop_net_bb": -23596.187500005093,
+    "postflop_net_bb": 60366.050166665365
+  }
+}

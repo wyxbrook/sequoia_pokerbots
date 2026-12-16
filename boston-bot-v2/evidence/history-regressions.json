@@ -1,0 +1,52 @@
+[
+  {
+    "iteration": 500,
+    "hand": 18,
+    "cards": [
+      "5h",
+      "Ad"
+    ],
+    "board_at_decision": [
+      "4d",
+      "Qh",
+      "Ah",
+      "Jh",
+      "Qd"
+    ],
+    "old_recorded_raise": 2028,
+    "v2_action": "fold",
+    "v2_amount": 0,
+    "fixture_limitations": "fresh opponent prior; opponent covering stacks; simplified legal raise minimum"
+  },
+  {
+    "iteration": 769,
+    "hand": 16,
+    "cards": [
+      "As",
+      "Qs"
+    ],
+    "board_at_decision": [
+      "Ad",
+      "8h",
+      "Kc",
+      "9h"
+    ],
+    "old_recorded_raise": 1774,
+    "v2_action": "call",
+    "v2_amount": 0,
+    "fixture_limitations": "fresh opponent prior; opponent covering stacks; simplified legal raise minimum"
+  },
+  {
+    "iteration": 818,
+    "hand": 15,
+    "cards": [
+      "Ad",
+      "Kc"
+    ],
+    "board_at_decision": [],
+    "old_recorded_raise": 2292,
+    "v2_action": "raise",
+    "v2_amount": 202,
+    "fixture_limitations": "fresh opponent prior; opponent covering stacks; simplified legal raise minimum"
+  }
+]

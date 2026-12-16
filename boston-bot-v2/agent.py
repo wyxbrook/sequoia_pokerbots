@@ -1,0 +1,437 @@
+"""Boston v2: history-informed defense, value discipline, and auction spending; bounded sampling, editable ranges, and budgeted sealed auctions.
+
+Only immutable card/range lookups live globally. All table learning travels in
+memory. Equity estimates and bidding rules are heuristics, not a solved strategy.
+"""
+import itertools
+import json
+import random
+
+import eval7
+import poker_agent_sdk
+from poker_agent_sdk import Action, GameState
+
+RANKS = "23456789TJQKA"
+CARD_NAMES = tuple(r + s for r in RANKS for s in "cdhs")
+CARDS = tuple(eval7.Card(c) for c in CARD_NAMES)
+CARD_ID = {c: i for i, c in enumerate(CARD_NAMES)}
+FLOPS = tuple(itertools.combinations(range(5), 3))
+ROYAL_FLUSH = eval7.evaluate([eval7.Card(c) for c in ("As", "Ks", "Qs", "Js", "Ts")])
+
+
+def hand_key(cards):
+    a, b = sorted((RANKS.index(c[0]) for c in cards), reverse=True)
+    return RANKS[a] + RANKS[b] + ("" if a == b else "s" if cards[0][1] == cards[1][1] else "o")
+
+
+def expand(text):
+    """Small range syntax: explicit hands plus pair notation such as 77+."""
+    result = set()
+    for token in text.split():
+        if token.endswith("+"):
+            result.update(r + r for r in RANKS[RANKS.index(token[0]):])
+        else:
+            result.add(token)
+    return frozenset(result)
+
+
+# Starting heuristics for Boston; these are NOT imported solver charts.
+EARLY = expand("77+ ATs AJs AQs AKs KJs KQs QJs AJo AQo AKo")
+MIDDLE = EARLY | expand("55 66 A8s A9s KTs QTs JTs T9s KQo ATo")
+CUTOFF = MIDDLE | expand("22 33 44 A2s A3s A4s A5s A6s A7s K9s Q9s J9s 98s 87s 76s KJo QJo")
+BUTTON = CUTOFF | expand("K2s K3s K4s K5s K6s K7s K8s Q8s J8s T8s 97s 86s 65s 54s A2o A3o A4o A5o A6o A7o A8o A9o KTo QTo JTo")
+PREMIUM = expand("QQ+ AKs AKo")
+VALUE = expand("TT+ AQs AKs AQo AKo")
+DEFEND = expand("66+ ATs AJs AQs AKs KJs KQs QJs JTs T9s AQo AKo KQo")
+
+
+def preflop_score(a, b):
+    """Cheap ranking of hole cards for range weighting and short-stack play."""
+    hi, lo = max(a // 4, b // 4) + 2, min(a // 4, b // 4) + 2
+    if hi == lo:
+        return 0.48 + hi * 0.029
+    return (0.16 + hi * 0.024 + lo * 0.010 + (0.045 if a % 4 == b % 4 else 0)
+            + (0.025 if hi - lo == 1 else 0) - (0.025 if hi - lo > 4 else 0))
+
+
+SCORES = tuple(tuple(preflop_score(a, b) for b in range(52)) for a in range(52))
+
+
+def read_memory(raw):
+    default = {"v": 2, "stats": [[0, 0] for _ in range(10)], "balances": [], "spend": 9.0}
+    try:
+        data = json.loads(raw) if raw else default
+        if not isinstance(data, dict) or data.get("v") != 2:
+            return default
+        stats = data.get("stats")
+        balances = data.get("balances")
+        spend = data.get("spend")
+        if (not isinstance(stats, list) or len(stats) != 10
+                or any(not isinstance(x, list) or len(x) != 2
+                       or any(type(v) is not int or not 0 <= v <= 100000 for v in x)
+                       or x[1] > x[0] for x in stats)
+                or not isinstance(balances, list) or len(balances) not in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+                or any(type(v) is not int or not 0 <= v <= 1000000 for v in balances)
+                or type(spend) not in (int, float) or not 0 <= spend <= 1000000):
+            return default
+        return data
+    except (ValueError, TypeError, UnicodeError, RecursionError):
+        return default
+
+
+def learn(state, data):
+    for event in state.events:
+        if event.seat is not None and event.seat != state.seat and event.kind in ("raise", "call", "check", "fold"):
+            row = data["stats"][event.seat]
+            if row[0] >= 1000:
+                row[0] //= 2
+                row[1] //= 2
+            row[0] += 1
+            row[1] += event.kind == "raise"
+    balances = state.variant.get("flop_chips_by_seat", [])
+    previous = data["balances"]
+    if previous and len(previous) == len(balances):
+        payments = [max(0, a - b) for i, (a, b) in enumerate(zip(previous, balances)) if i != state.seat]
+        if payments and max(payments) > 0:
+            # Total observed payment is not a per-card bid; use a conservative scale.
+            observed = max(payments) / 3
+            data["spend"] = round(0.75 * data["spend"] + 0.25 * observed, 2)
+    data["balances"] = list(balances)
+
+
+def aggression(data, seat):
+    actions, raises = data["stats"][seat]
+    return (raises + 2) / (actions + 12)
+
+
+def passive(state):
+    if state.can("check"):
+        return Action.check()
+    if state.can("fold"):
+        return Action.fold()
+    if state.can("call"):
+        return Action.call()
+    legal = state.legal_actions[0]
+    return Action(legal.kind, legal.min_amount)
+
+
+def raise_to(state, total):
+    legal = state.can("raise")
+    if legal is None:
+        return Action.call() if state.can("call") else passive(state)
+    return Action.raise_to(max(legal.min_amount, min(legal.max_amount, int(total))))
+
+
+def rng_for(state):
+    # Reproducible without mutable global RNG state or Python's salted hash.
+    seed = 17 + state.hand_number * 1009 + state.seat * 97 + len(state.history) * 31
+    for c in state.cards + state.board:
+        seed = (seed * 53 + CARD_ID[c]) & 0xFFFFFFFF
+    return random.Random(seed)
+
+
+def position_range(state):
+    alive = sorted(s.seat for s in state.seats if s.status != "busted")
+    order = sorted(alive, key=lambda s: (s - state.button) % len(state.seats))
+    # order: button, small blind, big blind, early ... cutoff (HU: button, BB).
+    index = order.index(state.seat)
+    if index == 0:
+        return BUTTON
+    if len(order) <= 3 or index in (1, 2):
+        return CUTOFF
+    behind = len(order) - index
+    return CUTOFF if behind == 1 else MIDDLE if behind <= 3 else EARLY
+
+
+def risk_margin(state, hero):
+    """Payout-sensitive caution, not a full ICM solver."""
+    paid = sum(p > 0 for p in state.config.payouts)
+    if paid <= 1 or state.players_remaining > paid + 1 or state.players_remaining <= 2:
+        return 0.0
+    shorter = any(0 < s.stack < hero.stack * 0.6 for s in state.seats if s.seat != hero.seat)
+    return 0.035 if shorter else 0.015
+
+
+def preflop(state, data):
+    hero = state.seats[state.seat]
+    bb = max(1, state.blinds.big_blind)
+    call = min(state.to_call, hero.stack)
+    key = hand_key(state.cards)
+    a, b = (CARD_ID[c] for c in state.cards)
+    score = SCORES[a][b]
+    raises = [e for e in state.history if e.kind == "raise"]
+    opponents = [x for x in state.seats if x.seat != state.seat and x.status in ("active", "all_in")]
+    effective = min(hero.stack + hero.bet, max((x.stack+x.bet for x in opponents), default=0))
+    depth = effective / bb
+    margin = risk_margin(state, hero)
+    open_range = position_range(state)
+    if not raises:
+        limpers = sum(e.kind == "call" for e in state.history)
+        # Real heads-up/button and blind-vs-blind opening opportunities.
+        alive = sorted((x.seat for x in state.seats if x.status != "busted"),
+                       key=lambda x:(x-state.button) % len(state.seats))
+        is_sb = state.seat == (alive[0] if len(alive)==2 else alive[1])
+        steal = state.seat == state.button or (is_sb and len(opponents)==1)
+        if steal:
+            open_range = BUTTON
+        eligible = key in open_range or (steal and score >= 0.47)
+        if depth <= 12:
+            cutoff = (0.46 if steal else 0.51 if len(opponents)<=3 else 0.55) + margin
+            if depth <= 6:
+                cutoff -= 0.035
+            if (eligible or depth <= 6) and score >= cutoff:
+                return raise_to(state, hero.stack + hero.bet)
+            return passive(state)
+        if eligible:
+            return raise_to(state, (2.2 + min(limpers, 3)) * bb)
+        return passive(state)
+    raiser = raises[-1].seat
+    loose = raiser is not None and aggression(data, raiser) > 0.40
+    price = call / max(1, state.pot + call)
+    # Do not jump from an ordinary three-bet to a 100-BB shove with AK/QQ.
+    if key in PREMIUM or (loose and key in VALUE):
+        if depth <= 22 or (key in ("AA", "KK") and len(raises)>=3):
+            return raise_to(state, hero.stack + hero.bet)
+        if len(raises)>=3:
+            if price <= 0.30 and call <= hero.stack * 0.22:
+                return Action.call() if state.can("call") else passive(state)
+            return passive(state)
+        target = raises[-1].amount * (2.3 if len(raises)>=2 else 3.0)
+        if target >= (hero.bet+hero.stack)*0.45 and key in ("AA","KK"):
+            target = hero.bet+hero.stack
+        return raise_to(state, target)
+    if depth <= 12:
+        cutoff = (0.54 if loose else 0.60) + margin
+        if score >= cutoff and price <= 0.40:
+            return Action.call() if state.can("call") else passive(state)
+        return passive(state)
+    if len(raises)>=2:
+        if key in VALUE and price<=0.27 and call<=hero.stack*0.16:
+            return Action.call() if state.can("call") else passive(state)
+        return passive(state)
+    # Infer opener position from PUBLIC seat/button information, not hidden cards.
+    alive = sorted((x.seat for x in state.seats if x.status != "busted"),
+                   key=lambda x:(x-state.button)%len(state.seats))
+    late = raiser in (alive[0], alive[1], alive[-1]) or len(alive)<=4
+    is_bb = state.seat == (alive[1] if len(alive)==2 else alive[2])
+    defend = key in DEFEND or ((late or loose) and key in CUTOFF)
+    if is_bb and raises[-1].amount <= 3.5*bb:
+        defend = defend or key in BUTTON or (score>=0.46 and late)
+    if defend and price <= (0.36 if is_bb else 0.32) and call <= hero.stack*0.20:
+        return Action.call() if state.can("call") else passive(state)
+    return passive(state)
+
+
+def available_deck(state):
+    # All FIVE auction cards are unavailable: selected ones are on the board,
+    # rejected ones can never be hole cards or future board cards.
+    known = set(state.cards + state.board)
+    known.update(state.variant.get("auction_cards", ()))
+    for seat in state.seats:
+        known.update(seat.shown_cards)
+    return [i for i, c in enumerate(CARD_NAMES) if c not in known]
+
+
+def made_tier(a, b, board_ids, rank):
+    """Hole-card contribution, not simply 'the board contains a pair'."""
+    category = rank >> 24
+    ranks = [x//4 for x in board_ids]
+    ra, rb = a//4, b//4
+    if category >= 4:
+        if len(board_ids)==5 and rank == eval7.evaluate([CARDS[x] for x in board_ids]):
+            return 0
+        return 5
+    if category == 3:
+        return 4 if max(ranks.count(r) for r in set(ranks)) < 3 else 0
+    matches = {r for r in (ra,rb) if r in ranks}
+    if category == 2 and ra != rb and len(matches)==2:
+        return 3
+    if ra == rb:
+        if ranks.count(ra):
+            return 4
+        return 2 if ra > max(ranks) else 1
+    if matches:
+        return 2 if max(matches)==max(ranks) else 1
+    return 0
+
+
+def equity(state, data):
+    """Small weighted rollouts with made-hand-aware aggression conditioning."""
+    opponents = [s for s in state.seats if s.seat != state.seat and s.status in ("active", "all_in")]
+    if not opponents:
+        return 1.0
+    board_ids = [CARD_ID[c] for c in state.board]
+    board = [CARDS[i] for i in board_ids]
+    hole = [CARDS[CARD_ID[c]] for c in state.cards]
+    deck = available_deck(state)
+    unknown = [s for s in opponents if len(s.shown_cards)!=2]
+    shown = [[CARDS[CARD_ID[c]] for c in s.shown_cards] for s in opponents if len(s.shown_cards)==2]
+    pre_raisers, current_raisers, barrels = set(), {}, {}
+    pre = True
+    for event in state.history:
+        if event.kind == "board":
+            pre = False
+            current_raisers.clear()
+        elif event.kind == "raise" and event.seat != state.seat:
+            if pre:
+                pre_raisers.add(event.seat)
+            else:
+                current_raisers[event.seat] = current_raisers.get(event.seat,0)+1
+                barrels[event.seat] = barrels.get(event.seat,0)+1
+    profiles = [(s.seat in pre_raisers, current_raisers.get(s.seat,0),
+                 barrels.get(s.seat,0), aggression(data,s.seat)) for s in unknown]
+    rng = rng_for(state)
+    samples = 64 if len(opponents)==1 else 40 if len(opponents)<=3 else 24
+    missing = 5-len(board)
+    wins = total = 0.0
+    evaluate = eval7.evaluate
+    for _ in range(samples):
+        draw = rng.sample(deck,missing+2*len(unknown))
+        final_board = board+[CARDS[i] for i in draw[:missing]]
+        ours = evaluate(hole+final_board)
+        best,ties,weight = ours,1,1.0
+        for j,(raised_pre,raises_now,barrel_count,frequency) in enumerate(profiles):
+            a,b = draw[missing+2*j:missing+2*j+2]
+            other = [CARDS[a],CARDS[b]]
+            rank = evaluate(other+final_board)
+            if rank>best:
+                best,ties=rank,1
+            elif rank==best:
+                ties+=1
+            if raised_pre and frequency<0.40:
+                weight *= 1.0 if SCORES[a][b]>=0.56 else 0.28
+            if raises_now and frequency<0.40:
+                tier = made_tier(a,b,board_ids,evaluate(other+board))
+                strong_line = raises_now>=2 or (len(board)==5 and barrel_count>=2)
+                weights = (0.04,0.07,0.22,0.75,1.0,1.0) if strong_line else (0.12,0.25,0.65,1.0,1.0,1.0)
+                w=weights[tier]
+                # Keep draws in non-river betting ranges; rejected cards remain excluded.
+                if missing and tier<2:
+                    suits=[x%4 for x in board_ids]+[a%4,b%4]
+                    if max(suits.count(su) for su in set(suits))>=4:
+                        w=max(w,0.40)
+                weight *= w
+        for other in shown:
+            rank=evaluate(other+final_board)
+            if rank>best:best,ties=rank,1
+            elif rank==best:ties+=1
+        total+=weight
+        if ours==best:wins+=weight/ties
+    return wins/total if total else 0.0
+
+
+def eligible_pot(state, call):
+    """Exclude side-pot chips hero cannot win, using public contribution events."""
+    contributed = [0] * len(state.seats)
+    street = [0] * len(state.seats)
+    for e in state.history:
+        if e.kind == "board":
+            street = [0] * len(state.seats)
+        elif e.seat is not None:
+            if e.kind == "ante":
+                contributed[e.seat] += e.amount
+            elif e.kind in ("blind", "call"):
+                contributed[e.seat] += e.amount
+                street[e.seat] += e.amount
+            elif e.kind == "raise":
+                contributed[e.seat] += max(0, e.amount - street[e.seat])
+                street[e.seat] = e.amount
+    cap = contributed[state.seat] + call
+    return min(state.pot, sum(min(c, cap) for c in contributed)) if cap else state.pot
+
+
+def postflop(state, data):
+    hero = state.seats[state.seat]
+    call = min(state.to_call, hero.stack)
+    if len(state.board) == 5 and eval7.evaluate([CARDS[CARD_ID[c]] for c in state.board]) == ROYAL_FLUSH:
+        # Everyone has the same unbeatable hand. No sampling margin or value raise.
+        return Action.call() if state.can("call") else passive(state)
+    pot = eligible_pot(state, call)
+    value = equity(state, data)
+    opponents = sum(s.seat != state.seat and s.status in ("active", "all_in") for s in state.seats)
+    caution = risk_margin(state, hero)
+    if call == 0:
+        # Require a real edge; check weak hands and shared-board ties for free.
+        threshold = max(0.48, 1 / (opponents + 1) + 0.13) + caution
+        if value >= threshold and state.can("raise"):
+            return raise_to(state, hero.bet + max(state.blinds.big_blind, pot * (0.65 if value > 0.78 else 0.45)))
+        return passive(state)
+    price = call / max(1, pot + call)
+    # Sampling noise, range uncertainty, and future betting require a margin.
+    required = price + (0.045 if len(state.board) == 5 else 0.075) + caution
+    if value < required:
+        return passive(state)
+    a,b = (CARD_ID[c] for c in state.cards)
+    tier = made_tier(a,b,[CARD_ID[c] for c in state.board],eval7.evaluate([CARDS[a],CARDS[b]]+[CARDS[CARD_ID[c]] for c in state.board]))
+    # Random-hand equity is not enough to justify raising a weak pair for value.
+    if tier >= 3 and value > (0.82 if opponents == 1 else 0.75) + caution and state.can("raise"):
+        return raise_to(state, hero.bet + call + max(2 * call, (pot + call) * 0.70))
+    return Action.call() if state.can("call") else passive(state)
+
+
+def auction(state, data):
+    legal = state.can("bid")
+    balance = legal.max_amount if legal else 0
+    bids = [0]*5
+    offered = state.variant.get("auction_cards",())
+    if balance<3 or len(offered)!=5:
+        return Action("bid",cards=tuple(bids))
+    cards=[CARDS[CARD_ID[c]] for c in offered]
+    hole=[CARDS[CARD_ID[c]] for c in state.cards]
+    deck=available_deck(state)
+    rng=rng_for(state)
+    opponents=sum(s.seat!=state.seat and s.status in ("active","all_in") for s in state.seats)
+    sampled=min(opponents,2)
+    worlds=[rng.sample(deck,2+2*sampled) for _ in range(20)]
+    scores=[]
+    evaluate=eval7.evaluate
+    for combo in FLOPS:
+        flop=[cards[i] for i in combo]
+        won=0.0
+        for draw in worlds:
+            board=flop+[CARDS[draw[0]],CARDS[draw[1]]]
+            own=evaluate(hole+board)
+            best,ties=own,1
+            for j in range(sampled):
+                rank=evaluate([CARDS[draw[2+2*j]],CARDS[draw[3+2*j]]]+board)
+                if rank>best:best,ties=rank,1
+                elif rank==best:ties+=1
+            if own==best:won+=1/ties
+        scores.append((won/len(worlds))**(opponents/max(1,sampled)))
+    best_index=max(range(10),key=lambda i:scores[i])
+    best=FLOPS[best_index]
+    # Compare against uncertain rival selection, not just the zero-bid default.
+    reference=0.25*scores[0]+0.75*sum(scores)/10
+    improvement=scores[best_index]-reference
+    if improvement<0.065:
+        return Action("bid",cards=tuple(bids))
+    hero=state.seats[state.seat]
+    bb=max(1,state.blinds.big_blind)
+    horizon=max(3,min(12,(hero.stack+hero.bet)/bb/4+3))
+    hands_left=max(1,state.config.hand_cap-state.hand_number)
+    horizon=min(horizon,max(1,hands_left/3))
+    committed=state.pot/max(1,state.pot+hero.stack)
+    fraction=min(0.55,max(1/horizon,committed*improvement*2))
+    budget=min(balance,int(balance*fraction*min(1.8,0.6+improvement*4)))
+    target=max(8,int(data["spend"]*1.8)+1)
+    if hero.status=="all_in" or committed>0.65:
+        target=max(target,int(balance*improvement*0.5))
+    amount=min(budget//3,target,balance//3)
+    if amount>0:
+        for i in best:bids[i]=amount
+    return Action("bid",cards=tuple(bids))
+
+
+class Agent(poker_agent_sdk.Agent):
+    def act(self, state: GameState, memory: bytes) -> tuple[Action, bytes]:
+        data = read_memory(memory)
+        learn(state, data)
+        if state.phase == "auction":
+            action = auction(state, data)
+        elif state.phase == "betting":
+            action = postflop(state, data) if state.board else preflop(state, data)
+        else:
+            action = passive(state)
+        # Never send a truncated JSON document; small configurations can reset learning.
+        packed = json.dumps(data, separators=(",", ":")).encode()
+        return action, packed if len(packed) <= state.config.memory_bytes else b""

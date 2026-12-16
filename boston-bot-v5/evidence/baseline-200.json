@@ -1,0 +1,32 @@
+{
+  "seed": "v5-baseline",
+  "tables": 200,
+  "bots": {
+    "boston-bot-v5#0": {
+      "average_points": 44.8,
+      "places": {
+        "1": 164,
+        "2": 4,
+        "3": 32
+      },
+      "failed_decisions": 0
+    },
+    "check_or_fold#1": {
+      "average_points": 29.5,
+      "places": {
+        "2": 190,
+        "3": 10
+      },
+      "failed_decisions": 0
+    },
+    "min_raiser#2": {
+      "average_points": 25.7,
+      "places": {
+        "1": 36,
+        "2": 6,
+        "3": 158
+      },
+      "failed_decisions": 0
+    }
+  }
+}

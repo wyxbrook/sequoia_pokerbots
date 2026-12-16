@@ -1,0 +1,68 @@
+{
+  "source_sha256": "aaed166c52a91cd3acc96a6af50aadb160baa1c1302e27625645f43675a665f5",
+  "comparisons": {
+    "v2": {
+      "seed": "v6-confirmation-v2",
+      "tables": 200,
+      "mean_points_per_seat": {
+        "v6": 12.7875,
+        "v2": 12.2125
+      },
+      "paired_table_difference": 0.575,
+      "approx_95pct_ci_difference": [
+        -1.2632459289979094,
+        2.4132459289979096
+      ],
+      "failed_decisions": 0
+    },
+    "v5": {
+      "seed": "v6-confirmation-v5",
+      "tables": 200,
+      "mean_points_per_seat": {
+        "v6": 11.9875,
+        "v5": 13.0125
+      },
+      "paired_table_difference": -1.025,
+      "approx_95pct_ci_difference": [
+        -2.8907641798668906,
+        0.8407641798668908
+      ],
+      "failed_decisions": 0
+    }
+  },
+  "interpretation": "Four seats per version and randomized seating. Tables are the independent comparison units; approximate normal intervals are descriptive, not proof of real-field performance.",
+  "baseline": {
+    "seed": "v6-baseline",
+    "tables": 200,
+    "bots": {
+      "boston-bot-v6#0": {
+        "average_points": 46.0,
+        "places": {
+          "1": 172,
+          "2": 4,
+          "3": 24
+        },
+        "failed_decisions": 0
+      },
+      "check_or_fold#1": {
+        "average_points": 29.6,
+        "places": {
+          "2": 192,
+          "3": 8
+        },
+        "failed_decisions": 0
+      },
+      "min_raiser#2": {
+        "average_points": 24.4,
+        "places": {
+          "1": 28,
+          "2": 4,
+          "3": 168
+        },
+        "failed_decisions": 0
+      }
+    }
+  },
+  "total_process_tables": 680,
+  "total_failed_decisions": 0
+}

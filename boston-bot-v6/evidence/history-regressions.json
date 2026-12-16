@@ -1,0 +1,112 @@
+[
+  {
+    "iteration": 594,
+    "table": 3,
+    "hand": 17,
+    "cards": [
+      "Kh",
+      "Jh"
+    ],
+    "board": [
+      "4h",
+      "Ks",
+      "9c",
+      "Qh",
+      "9h"
+    ],
+    "recorded_action": {
+      "kind": "raise",
+      "seat": 5,
+      "amount": 2499
+    },
+    "visible_opponent_cards": false,
+    "v2": {
+      "action": "raise",
+      "amount": 2499,
+      "estimated_equity": 0.8691474136168471
+    },
+    "v5": {
+      "action": "call",
+      "amount": 0,
+      "estimated_equity": 0.7780013181171737
+    },
+    "v6": {
+      "action": "call",
+      "amount": 0,
+      "estimated_equity": 0.7624570845318732
+    }
+  },
+  {
+    "iteration": 2889,
+    "table": 12,
+    "hand": 10,
+    "cards": [
+      "6d",
+      "Ac"
+    ],
+    "board": [
+      "Js",
+      "8s",
+      "3s",
+      "8c",
+      "Ah"
+    ],
+    "recorded_action": {
+      "kind": "call",
+      "seat": 6,
+      "amount": 2434
+    },
+    "visible_opponent_cards": false,
+    "v2": {
+      "action": "call",
+      "amount": 0,
+      "estimated_equity": 0.5354175776125926
+    },
+    "v5": {
+      "action": "fold",
+      "amount": 0,
+      "estimated_equity": 0.5246085011185678
+    },
+    "v6": {
+      "action": "fold",
+      "amount": 0,
+      "estimated_equity": 0.18632256088221805
+    }
+  },
+  {
+    "iteration": 4406,
+    "table": 9,
+    "hand": 11,
+    "cards": [
+      "As",
+      "Jc"
+    ],
+    "board": [
+      "6c",
+      "3c",
+      "8c",
+      "9c"
+    ],
+    "recorded_action": {
+      "kind": "raise",
+      "seat": 5,
+      "amount": 2036
+    },
+    "visible_opponent_cards": false,
+    "v2": {
+      "action": "raise",
+      "amount": 2036,
+      "estimated_equity": 0.8389229474696479
+    },
+    "v5": {
+      "action": "call",
+      "amount": 0,
+      "estimated_equity": 0.8055603923617157
+    },
+    "v6": {
+      "action": "call",
+      "amount": 0,
+      "estimated_equity": 0.7254930881617871
+    }
+  }
+]

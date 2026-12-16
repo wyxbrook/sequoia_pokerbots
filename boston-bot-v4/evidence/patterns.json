@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "river_after_opponent_turn_aggression": 419,
+    "river_check": 196,
+    "river_raise": 223,
+    "river_lead_tier_1": 63,
+    "river_lead_losing_hands": 73,
+    "river_lead_tier_2": 70,
+    "river_lead_tier_5": 54,
+    "river_lead_tier_0": 2,
+    "river_lead_tier_3": 22,
+    "river_lead_tier_4": 12
+  },
+  "totals": {
+    "river_lead_hand_net_bb": 193.00091666666663
+  },
+  "caveat": "Hand-level net results are descriptive; they do not identify the EV of the individual river action."
+}

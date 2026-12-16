@@ -1,0 +1,16 @@
+{
+  "tables": 120,
+  "v2_mean_points_per_seat": 18.791666666666668,
+  "v1_mean_points_per_seat": 6.208333333333333,
+  "paired_table_difference": 12.583333333333334,
+  "approx_95pct_ci_difference": [
+    10.688290436272862,
+    14.478376230393806
+  ],
+  "mean_unused_flop_chips_at_bust": {
+    "v1": 918.8252631578947,
+    "v2": 304.45753424657534
+  },
+  "source_sha256": "b9291e36678426bc717d889f2eb592562c13b0c1619b89f05c43fe1bf0fde973",
+  "interpretation": "Independent simulator seeds; four seats per version; tables, not individual seats, are the comparison units. No inference of improvement versus real teams."
+}

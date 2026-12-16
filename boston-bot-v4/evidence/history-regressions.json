@@ -1,0 +1,146 @@
+[
+  {
+    "iteration": 113,
+    "table": 18,
+    "hand": 6,
+    "cards": [
+      "7c",
+      "Ac"
+    ],
+    "board_at_decision": [
+      "Ah",
+      "4h",
+      "Td",
+      "Ts",
+      "9c"
+    ],
+    "old_action": {
+      "kind": "raise",
+      "seat": 1,
+      "amount": 618
+    },
+    "v4_action": "check",
+    "v4_amount": 0,
+    "opponent_cards_visible": false
+  },
+  {
+    "iteration": 230,
+    "table": 7,
+    "hand": 3,
+    "cards": [
+      "Kh",
+      "As"
+    ],
+    "board_at_decision": [
+      "Qd",
+      "Tc",
+      "Ks",
+      "7d",
+      "Kc"
+    ],
+    "old_action": {
+      "kind": "raise",
+      "seat": 7,
+      "amount": 376
+    },
+    "v4_action": "check",
+    "v4_amount": 0,
+    "opponent_cards_visible": false
+  },
+  {
+    "iteration": 255,
+    "table": 16,
+    "hand": 5,
+    "cards": [
+      "9d",
+      "9h"
+    ],
+    "board_at_decision": [
+      "2h",
+      "6d",
+      "Kh",
+      "Ts",
+      "5d"
+    ],
+    "old_action": {
+      "kind": "raise",
+      "seat": 2,
+      "amount": 735
+    },
+    "v4_action": "check",
+    "v4_amount": 0,
+    "opponent_cards_visible": false
+  },
+  {
+    "iteration": 716,
+    "table": 6,
+    "hand": 50,
+    "cards": [
+      "Jc",
+      "Js"
+    ],
+    "board_at_decision": [
+      "9d",
+      "6s",
+      "9c",
+      "5s",
+      "3d"
+    ],
+    "old_action": {
+      "kind": "raise",
+      "seat": 4,
+      "amount": 2843
+    },
+    "v4_action": "check",
+    "v4_amount": 0,
+    "opponent_cards_visible": false
+  },
+  {
+    "iteration": 884,
+    "table": 13,
+    "hand": 7,
+    "cards": [
+      "Qc",
+      "Jh"
+    ],
+    "board_at_decision": [
+      "Ts",
+      "8s",
+      "9c",
+      "5s",
+      "Kd"
+    ],
+    "old_action": {
+      "kind": "raise",
+      "seat": 7,
+      "amount": 2039
+    },
+    "v4_action": "check",
+    "v4_amount": 0,
+    "opponent_cards_visible": false
+  },
+  {
+    "iteration": 895,
+    "table": 2,
+    "hand": 34,
+    "cards": [
+      "Qc",
+      "Qh"
+    ],
+    "board_at_decision": [
+      "6c",
+      "4d",
+      "4c",
+      "Ah",
+      "5c"
+    ],
+    "old_action": {
+      "kind": "raise",
+      "seat": 7,
+      "amount": 1144
+    },
+    "v4_action": "check",
+    "v4_amount": 0,
+    "opponent_cards_visible": false
+  }
+]

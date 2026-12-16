@@ -1,0 +1,23 @@
+{
+  "first_test": {
+    "scored_tables": 1000,
+    "filler_tables": 33,
+    "recorded_points": 11.04,
+    "automatic_fallbacks": 0,
+    "vpip_hand_fraction": 0.13501848356142834,
+    "fold_fraction_facing_preflop_raise": 0.924931232808202,
+    "mean_flop_chips_at_bust": 909.7977755308392,
+    "median_flop_chips_at_bust": 925
+  },
+  "new_test": {
+    "scored_tables": 1000,
+    "filler_tables": 25,
+    "recorded_points": 18.49,
+    "automatic_fallbacks": 0,
+    "vpip_hand_fraction": 0.22998600758582455,
+    "fold_fraction_facing_preflop_raise": 0.8446678854357099,
+    "mean_flop_chips_at_bust": 338.58282950423217,
+    "median_flop_chips_at_bust": 265
+  },
+  "caveat": "Different tournament fields and deals; this is descriptive, not a controlled treatment effect. Non-point action summaries include filler appearances."
+}

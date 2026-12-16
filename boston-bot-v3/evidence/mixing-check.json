@@ -1,0 +1,47 @@
+{
+  "description": "Synthetic in-position heads-up eligible opportunities; deliberately fixed equity/tier to test mixing. NOT the bluff frequency across tournament hands.",
+  "cases": [
+    {
+      "scenario": "strong_draw",
+      "target_eligible_frequency": 0.65,
+      "opportunities": 2000,
+      "bluffs": 1343,
+      "actual_frequency": 0.6715
+    },
+    {
+      "scenario": "ordinary_flush_draw",
+      "target_eligible_frequency": 0.45,
+      "opportunities": 2000,
+      "bluffs": 898,
+      "actual_frequency": 0.449
+    },
+    {
+      "scenario": "gutshot",
+      "target_eligible_frequency": 0.2,
+      "opportunities": 2000,
+      "bluffs": 387,
+      "actual_frequency": 0.1935
+    },
+    {
+      "scenario": "air",
+      "target_eligible_frequency": 0.12,
+      "opportunities": 2000,
+      "bluffs": 237,
+      "actual_frequency": 0.1185
+    },
+    {
+      "scenario": "river_blocker",
+      "target_eligible_frequency": 0.15,
+      "opportunities": 2000,
+      "bluffs": 308,
+      "actual_frequency": 0.154
+    },
+    {
+      "scenario": "strong_draw_raise",
+      "target_eligible_frequency": 0.3125,
+      "opportunities": 2000,
+      "bluffs": 632,
+      "actual_frequency": 0.316
+    }
+  ]
+}

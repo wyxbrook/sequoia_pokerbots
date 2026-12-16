@@ -1,0 +1,32 @@
+test_all_auction_budgets (test_bot.BotTests.test_all_auction_budgets) ... ok
+test_allin_underraise_only (test_bot.BotTests.test_allin_underraise_only) ... ok
+test_board_pair_is_not_personal_value (test_bot.BotTests.test_board_pair_is_not_personal_value) ... ok
+test_card_classes (test_bot.BotTests.test_card_classes) ... ok
+test_deep_ak_does_not_shove_small_threebet (test_bot.BotTests.test_deep_ak_does_not_shove_small_threebet) ... ok
+test_defend_favorable_default_flop (test_bot.BotTests.test_defend_favorable_default_flop) ... ok
+test_defensive_memory (test_bot.BotTests.test_defensive_memory) ... ok
+test_free_check_not_fold (test_bot.BotTests.test_free_check_not_fold) ... ok
+test_known_winning_hand (test_bot.BotTests.test_known_winning_hand) ... ok
+test_late_small_raise_big_blind_defense (test_bot.BotTests.test_late_small_raise_big_blind_defense) ... ok
+test_never_fold_unbeatable_shared_board (test_bot.BotTests.test_never_fold_unbeatable_shared_board) ... ok
+test_position_with_busted_seats (test_bot.BotTests.test_position_with_busted_seats) ... ok
+test_positive_auction_bid (test_bot.BotTests.test_positive_auction_bid) ... ok
+test_raise_delta_and_street_reset (test_bot.BotTests.test_raise_delta_and_street_reset) ... ok
+test_raises_are_totals_and_clamped (test_bot.BotTests.test_raises_are_totals_and_clamped) ... ok
+test_rejected_cards_not_in_deck (test_bot.BotTests.test_rejected_cards_not_in_deck) ... ok
+test_royal_flush_equity_ties (test_bot.BotTests.test_royal_flush_equity_ties) ... ok
+test_short_stack_does_not_half_commit_weak_ace (test_bot.BotTests.test_short_stack_does_not_half_commit_weak_ace) ... ok
+test_sidepot_cap (test_bot.BotTests.test_sidepot_cap) ... ok
+test_small_memory_config (test_bot.BotTests.test_small_memory_config) ... ok
+test_spending_observed_once (test_bot.BotTests.test_spending_observed_once) ... ok
+test_table_isolation (test_bot.BotTests.test_table_isolation) ... ok
+test_ten_way_equity_bounds (test_bot.BotTests.test_ten_way_equity_bounds) ... ok
+test_top_pair_on_paired_board_not_raise_tier (test_bot.BotTests.test_top_pair_on_paired_board_not_raise_tier) ... ok
+test_trash_does_not_pay (test_bot.BotTests.test_trash_does_not_pay) ... ok
+test_unopened_aces_raise (test_bot.BotTests.test_unopened_aces_raise) ... ok
+test_winner_take_all_no_bubble_margin (test_bot.BotTests.test_winner_take_all_no_bubble_margin) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.006s
+
+OK

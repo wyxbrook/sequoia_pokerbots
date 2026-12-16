@@ -1,0 +1,48 @@
+[
+  {
+    "iteration": 349,
+    "table": 1,
+    "hand": 14,
+    "cards": [
+      "7c",
+      "7h"
+    ],
+    "board_at_decision": [
+      "8h",
+      "8s",
+      "3c"
+    ],
+    "v3_recorded_action": {
+      "kind": "call",
+      "seat": 2,
+      "amount": 1943
+    },
+    "v4_action": "fold",
+    "v4_amount": 0,
+    "shown_opponent_cards": false
+  },
+  {
+    "iteration": 757,
+    "table": 5,
+    "hand": 17,
+    "cards": [
+      "Qc",
+      "Qd"
+    ],
+    "board_at_decision": [
+      "7s",
+      "3h",
+      "3s",
+      "Th",
+      "8c"
+    ],
+    "v3_recorded_action": {
+      "kind": "raise",
+      "seat": 3,
+      "amount": 796
+    },
+    "v4_action": "check",
+    "v4_amount": 0,
+    "shown_opponent_cards": false
+  }
+]

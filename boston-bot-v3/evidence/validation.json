@@ -1,0 +1,52 @@
+{
+  "real_engine_tables": 10,
+  "player_counts": [
+    2,
+    3,
+    6,
+    8,
+    10
+  ],
+  "bot_decisions": {
+    "preflop": 1690,
+    "auction": 432,
+    "postflop": 995
+  },
+  "failed_decisions": 0,
+  "maximum_memory_bytes": 219,
+  "timing_excludes_IPC": true,
+  "timing": {
+    "preflop": {
+      "calls": 1800,
+      "median_ms": 0.0246,
+      "p95_ms": 0.032,
+      "p99_ms": 0.0479,
+      "max_ms": 0.2743,
+      "over_1ms": 0
+    },
+    "auction": {
+      "calls": 1800,
+      "median_ms": 0.286,
+      "p95_ms": 0.4133,
+      "p99_ms": 0.4454,
+      "max_ms": 0.6454,
+      "over_1ms": 0
+    },
+    "postflop": {
+      "calls": 1800,
+      "median_ms": 0.216,
+      "p95_ms": 0.3463,
+      "p99_ms": 0.3992,
+      "max_ms": 0.5777,
+      "over_1ms": 0
+    },
+    "ten_way_stress": {
+      "calls": 300,
+      "median_ms": 0.601,
+      "p95_ms": 0.6283,
+      "p99_ms": 0.6621,
+      "max_ms": 0.7086,
+      "over_1ms": 0
+    }
+  }
+}
